@@ -14,7 +14,6 @@ from gym_av_aloha.datasets.av_aloha_dataset import create_av_aloha_dataset_from_
 DATASET_CONFIGS = {
     # gym-av-aloha tasks
     "iantc104/av_aloha_sim_cube_transfer": {
-        "episodes": list(range(0, 100)),
         "remove_keys": [
             "observation.images.wrist_cam_left",
             "observation.images.wrist_cam_right",
@@ -24,7 +23,6 @@ DATASET_CONFIGS = {
         "image_size": (240, 320),
     },
     "iantc104/av_aloha_sim_thread_needle": {
-        "episodes": list(range(0, 100)),
         "remove_keys": [
             "observation.images.wrist_cam_left",
             "observation.images.wrist_cam_right",
@@ -34,7 +32,6 @@ DATASET_CONFIGS = {
         "image_size": (240, 320),
     },
     "iantc104/av_aloha_sim_pour_test_tube": {
-        "episodes": list(range(0, 100)),
         "remove_keys": [
             "observation.images.wrist_cam_left",
             "observation.images.wrist_cam_right",
@@ -44,7 +41,6 @@ DATASET_CONFIGS = {
         "image_size": (240, 320),
     },
     "iantc104/av_aloha_sim_slot_insertion": {
-        "episodes": list(range(0, 100)),
         "remove_keys": [
             "observation.images.wrist_cam_left",
             "observation.images.wrist_cam_right",
@@ -54,7 +50,6 @@ DATASET_CONFIGS = {
         "image_size": (240, 320),
     },
     "iantc104/av_aloha_sim_hook_package": {
-        "episodes": list(range(0, 100)),
         "remove_keys": [
             "observation.images.wrist_cam_left",
             "observation.images.wrist_cam_right",
@@ -65,18 +60,15 @@ DATASET_CONFIGS = {
     },
     # robomimic tasks
     "iantc104/robomimic_sim_square": {
-        "episodes": list(range(0, 174)),
         "remove_keys": ["observation.images.robot0_eye_in_hand"],
         "image_size": (256, 256),
     },
     "iantc104/robomimic_sim_can": {
-        "episodes": list(range(0, 191)),
         "remove_keys": ["observation.images.robot0_eye_in_hand"],
         "image_size": (256, 256),
     },
     # pusht
     "lerobot/pusht": {
-        "episodes": list(range(0, 206)),
         "remove_keys": [],
         "image_size": (96, 96),
     },
@@ -98,16 +90,14 @@ def convert_dataset(repo_id: str):
 
     config = DATASET_CONFIGS[repo_id]
 
-    episodes_dict = {repo_id: config["episodes"]}
-
     print(f"--- Converting Dataset: {repo_id} ---")
-    print(f"Episodes to process: {len(config['episodes'])}")
+    print("Episodes to process: all")
     print(f"Keys to remove: {config['remove_keys']}")
     print(f"Target image size: {config['image_size']}")
     print("------------------------------------------")
 
     create_av_aloha_dataset_from_lerobot(
-        episodes=episodes_dict,
+        episodes={repo_id: None},  # all episodes on the Hugging Face Hub
         repo_id=repo_id,
         remove_keys=config["remove_keys"],
         image_size=config["image_size"],
