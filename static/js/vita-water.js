@@ -122,7 +122,7 @@ const fragmentShader = `
     float body = density * (.36 + .61 * depth) * (.82 + .18 * broad);
     float opacity = (body * eddy + mist) * intake * (1. - .90 * outlet) * reach * taper;
     vec3 diffuse = mix(vec3(.99, .72, .52), vec3(.77, .65, .91), smoothstep(.13, .95, travel));
-    gl_FragColor = vec4(mix(diffuse, base, density), opacity);
+    gl_FragColor = vec4(mix(diffuse, base, density) * opacity, opacity);
   }
 `;
 
@@ -183,7 +183,7 @@ export function createTransport(canvas) {
     antialias: false,
     depth: false,
     stencil: false,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true,
     preserveDrawingBuffer: true,
   });
   let draw = gl && createWater(gl);
