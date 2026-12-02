@@ -178,6 +178,35 @@ function createWater(gl) {
 }
 
 export function createTransport(canvas) {
+  if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1) {
+    const context = canvas.getContext('2d');
+    if (context) {
+      const frames = new Image();
+      let time = 0;
+      let previousFrame = -1;
+      function render(seconds) {
+        time = seconds;
+        if (!frames.naturalWidth) return;
+        const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+        const height = Math.round(canvas.clientHeight * Math.min(devicePixelRatio, 2));
+        if (!width || !height) return;
+        const frame = Math.floor(seconds * 12) % 60;
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        } else if (frame === previousFrame) {
+          return;
+        }
+        previousFrame = frame;
+        context.clearRect(0, 0, width, height);
+        context.drawImage(frames, frame % 8 * 320, Math.floor(frame / 8) * 352,
+          320, 352, 0, height * .43, width, height * .57);
+      }
+      frames.onload = () => render(time);
+      frames.src = new URL('../media/water-flow-frames.webp', import.meta.url).href;
+      return { render, setPlaying() {} };
+    }
+  }
   const gl = canvas.getContext('webgl', {
     alpha: true,
     antialias: false,

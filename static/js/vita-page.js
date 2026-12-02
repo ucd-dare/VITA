@@ -1,4 +1,4 @@
-import { createTransport } from './vita-water.js';
+import { createTransport } from './vita-water.js?v=touch2';
 import { createFlow } from './vita-flow.js';
 import { createPerformance } from './vita-performance.js';
 
