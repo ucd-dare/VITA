@@ -225,6 +225,16 @@ We gratefully acknowledge open-source codebases that inspired VITA:
   journal={arXiv preprint arXiv:2507.13231},
   year={2025}
 }
+
+@misc{zhao2026vitawammanifoldalignedworldactionmodeling,
+  title={VITA-WAM: Manifold-Aligned World-Action Modeling for Real-Time Robot Control},
+  author={Boqi Zhao and Dechen Gao and Hanchu Zhou and Hang Wang and Junshan Zhang},
+  year={2026},
+  eprint={2611.31195},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.31195},
+}
 ```
 
 ---
